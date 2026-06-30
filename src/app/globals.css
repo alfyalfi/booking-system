@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+:root {
+  --ocean-50: #ecfeff;
+  --ocean-100: #cffafe;
+  --ocean-200: #a5f3fc;
+  --ocean-300: #67e8f9;
+  --ocean-400: #22d3ee;
+  --ocean-500: #06b6d4;
+  --ocean-600: #0891b2;
+  --ocean-700: #0e7490;
+  --ocean-800: #155e75;
+  --ocean-900: #164e63;
+  --teal-400: #2dd4bf;
+  --teal-500: #14b8a6;
+  --sky-300: #7dd3fc;
+  --sky-400: #38bdf8;
+}
+
+@theme inline {
+  --color-ocean-50: var(--ocean-50);
+  --color-ocean-100: var(--ocean-100);
+  --color-ocean-200: var(--ocean-200);
+  --color-ocean-300: var(--ocean-300);
+  --color-ocean-400: var(--ocean-400);
+  --color-ocean-500: var(--ocean-500);
+  --color-ocean-600: var(--ocean-600);
+  --color-ocean-700: var(--ocean-700);
+  --color-ocean-800: var(--ocean-800);
+  --color-ocean-900: var(--ocean-900);
+  --color-teal-400: var(--teal-400);
+  --color-teal-500: var(--teal-500);
+  --font-sans: var(--font-inter);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #e0f7fa 0%,
+    #f0f9ff 25%,
+    #ecfeff 50%,
+    #f0fdfa 75%,
+    #e0f2fe 100%
+  );
+  background-attachment: fixed;
+}
+
+/* Glass morphism utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 32px rgba(6, 182, 212, 0.08);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px rgba(6, 182, 212, 0.12);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 1rem;
+  box-shadow: 0 4px 24px rgba(6, 182, 212, 0.06);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  box-shadow: 0 8px 32px rgba(6, 182, 212, 0.12);
+  transform: translateY(-2px);
+}
+
+.ocean-gradient {
+  background: linear-gradient(135deg, #06b6d4 0%, #14b8a6 50%, #38bdf8 100%);
+}
+
+.ocean-gradient-text {
+  background: linear-gradient(135deg, #0891b2 0%, #14b8a6 50%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(6, 182, 212, 0.4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.6);
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* Progress bar */
+.progress-bar {
+  background: linear-gradient(90deg, #06b6d4, #14b8a6, #38bdf8);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
