@@ -32,7 +32,11 @@ export default function LoginForm() {
     });
 
     if (authError) {
-      setError('Email atau password salah. Silakan coba lagi.');
+      setError(
+        authError.message === 'Invalid login credentials'
+          ? 'Email atau password salah. Silakan coba lagi.'
+          : authError.message
+      );
       setLoading(false);
       return;
     }

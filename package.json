@@ -10,7 +10,8 @@
     "db:init": "node scripts/build-init.mjs",
     "db:setup": "node scripts/db-setup.mjs",
     "db:check": "node scripts/setup.mjs",
-    "db:staff": "node scripts/create-staff.mjs"
+    "db:staff": "node scripts/create-staff.mjs",
+    "db:fix-auth": "node scripts/apply-fix.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.0",

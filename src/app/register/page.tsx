@@ -57,7 +57,11 @@ export default function RegisterPage() {
     });
 
     if (authError) {
-      setError(authError.message);
+      const msg =
+        authError.message.includes('Database error')
+          ? 'Gagal membuat akun. Hubungi admin — database trigger perlu diperbaiki (jalankan supabase/fix-auth.sql).'
+          : authError.message;
+      setError(msg);
       setLoading(false);
       return;
     }
