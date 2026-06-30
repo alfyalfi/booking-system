@@ -53,8 +53,16 @@ Buka [http://localhost:3000](http://localhost:3000)
 
 1. Push ke GitHub
 2. Import project di [vercel.com](https://vercel.com)
-3. Tambahkan environment variables yang sama
-4. Deploy
+3. **Wajib** tambahkan Environment Variables di Vercel → Settings → Environment Variables (centang Production, Preview, Development):
+
+| Variable | Value |
+|----------|-------|
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://bieajvtukrrtrlzlxvsj.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon key dari Supabase Dashboard |
+| `SUPABASE_SERVICE_ROLE_KEY` | service role key (opsional) |
+| `NEXT_PUBLIC_APP_URL` | URL Vercel Anda, mis. `https://booking-system.vercel.app` |
+
+4. **Redeploy** setelah env vars ditambahkan (Deployments → ⋯ → Redeploy)
 
 ## Flow Bisnis
 
