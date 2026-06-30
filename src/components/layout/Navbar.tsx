@@ -14,9 +14,9 @@ interface NavbarProps {
 
 export function Navbar({ profile }: NavbarProps) {
   const router = useRouter();
-  const supabase = createClient();
 
   async function handleLogout() {
+    const supabase = createClient();
     await supabase.auth.signOut();
     router.push('/');
     router.refresh();
